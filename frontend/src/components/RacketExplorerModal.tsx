@@ -856,9 +856,9 @@ export default function RacketExplorerModal({
                     >
                       <div>
                         {/* Studio Product Showcase Stage */}
-                        <div className="relative h-40 sm:h-44 px-4 pt-4 pb-3 flex items-center justify-center bg-paper-2/45 border-b border-rule/60 overflow-hidden">
+                        <div className="px-3.5 pt-3 pb-4 flex flex-col bg-paper-2/45 border-b border-rule/60 overflow-hidden">
                           {/* Top Meta Bar: Brand/Shape left + Year & Bookmark right */}
-                          <div className="absolute top-2.5 inset-x-3 z-10 flex items-center justify-between gap-2">
+                          <div className="flex items-center justify-between gap-2">
                             <span
                               title={`${racket.brand} · ${racket.shape.charAt(0).toUpperCase() + racket.shape.slice(1)}`}
                               className="min-w-0 truncate type-eyebrow text-muted"
@@ -908,8 +908,8 @@ export default function RacketExplorerModal({
                             </div>
                           </div>
 
-                          {/* Racket Photo with Hover Lift & Subtle Tilt */}
-                          <div className="relative z-10">
+                          {/* Racket Photo Stage (dedicated row below meta bar for zero overlap) */}
+                          <div className="mt-2 h-32 sm:h-36 flex items-center justify-center">
                             <RacketImage
                               name={racket.name}
                               shape={racket.shape}

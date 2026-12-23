@@ -23,12 +23,17 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 const SITE_URL = "https://padel-racket-estimator.vercel.app";
+const SITE_TITLE = "PADEL.AI: Panduan & Estimator Harga Raket Padel";
+const SITE_DESCRIPTION =
+  "Bandingkan 227 raket padel dari 21 brand, pahami posisi sweet spot, dan cek estimasi harga wajar sesuai gaya mainmu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "PADEL.AI: Panduan & Estimasi Harga Raket Padel",
-  description:
-    "Cari raket padel yang pas dengan gaya mainmu dari 227 model dan 21 brand, lalu cek estimasi harga wajarnya.",
+  title: {
+    default: SITE_TITLE,
+    template: "%s | PADEL.AI",
+  },
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
@@ -38,24 +43,27 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: "/",
     siteName: "PADEL.AI",
-    title: "PADEL.AI: Panduan & Estimasi Harga Raket Padel",
-    description:
-      "Cek skor power smash, kontrol di net, bentuk kepala, dan estimasi harga raket padel sesuai budgetmu.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "PADEL.AI: Panduan & Estimasi Harga Raket Padel",
+        alt: "PADEL.AI: 227 Raket, Sweet-Spot Lab, dan Estimator Harga Wajar",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PADEL.AI: Panduan & Estimasi Harga Raket Padel",
-    description:
-      "Cek skor power smash, kontrol di net, bentuk kepala, dan estimasi harga raket padel sesuai budgetmu.",
-    images: ["/opengraph-image"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        alt: "PADEL.AI: 227 Raket, Sweet-Spot Lab, dan Estimator Harga Wajar",
+      },
+    ],
   },
   robots: {
     index: true,

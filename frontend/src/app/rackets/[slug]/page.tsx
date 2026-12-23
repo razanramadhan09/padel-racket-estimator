@@ -31,7 +31,7 @@ export function generateMetadata({
 }): Metadata {
   const racket = getRacketBySlug(params.slug);
   if (!racket) {
-    return { title: "Racket Not Found | PADEL.AI" };
+    return { title: "Racket Not Found" };
   }
 
   const fair = predictRacketFairValue(racket);

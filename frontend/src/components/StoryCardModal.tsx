@@ -115,13 +115,13 @@ export default function StoryCardModal({
     const isCardDark = cardTheme === "dark";
 
     const palette = isCardDark ? THEME_PALETTE.dark : THEME_PALETTE.light;
-    const bgCol = palette.paper;
+    const bgCol = palette.paper; // #F5F2EB (light) / #141312 (dark)
     const plateCol = palette.plate;
     const paper2Col = palette.paper2;
     const ruleCol = palette.rule;
-    const textMain = palette.ink;
+    const textMain = isCardDark ? palette.ink : THEME_PALETTE.dark.paper; // #F3EFE6 (dark) / #141312 (light)
     const textMuted = palette.muted;
-    const accentCol = palette.accent;
+    const accentCol = palette.accent; // #AD3D26 (light) / #E0745B (dark)
     const accentSoftCol = palette.accentSoft;
 
     const drawRoundedRect = (
@@ -201,19 +201,19 @@ export default function StoryCardModal({
     const contentW = width - 216;
     const innerCardW = width - 284;
 
-    // 1. Editorial Paper Background
+    // 1. Editorial Paper Background (flat, zero gradients/glows)
     ctx.fillStyle = bgCol;
     ctx.fillRect(0, 0, width, height);
 
     // Subtle Terracotta Top Hairline Accent
     ctx.fillStyle = accentCol;
-    ctx.fillRect(0, 0, width, 10);
+    ctx.fillRect(0, 0, width, 4);
 
-    // 2. Clean Outer Editorial Frame
-    drawRoundedRect(56, 62, width - 112, height - 124, 32);
+    // 2. Clean Outer Editorial Frame (hairline border, zero drop shadow)
+    drawRoundedRect(56, 62, width - 112, height - 124, 28);
     ctx.fillStyle = plateCol;
     ctx.fill();
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     ctx.strokeStyle = ruleCol;
     ctx.stroke();
 
@@ -404,22 +404,26 @@ export default function StoryCardModal({
     ctx.font = `600 46px ${monoFont}`;
     ctx.fillText(formatPrice(predictedPrice, currency), 174, valBoxY + 112, valInnerW);
 
-    // 7. Footer Attribution
-    const footerLineY = height - 176;
+    // 7. Subtle Hairline Footer Watermark (safe-zone padded for IG/TikTok Story & WA Status)
+    const footerLineY = height - 156;
     ctx.strokeStyle = ruleCol;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(108, footerLineY);
     ctx.lineTo(width - 108, footerLineY);
     ctx.stroke();
 
+    const footerTextY = height - 106;
     ctx.fillStyle = textMuted;
-    ctx.font = `500 22px ${monoFont}`;
-    ctx.fillText("padel-racket-estimator.vercel.app", 108, height - 126, contentW);
+    ctx.font = `500 21px ${monoFont}`;
+    ctx.textAlign = "left";
+    ctx.fillText("padel-racket-estimator.vercel.app", 108, footerTextY, contentW - 220);
 
     ctx.fillStyle = textMain;
-    ctx.font = `600 22px ${monoFont}`;
-    ctx.fillText("@razan.rmdhn_", 108, height - 88, contentW);
+    ctx.font = `600 21px ${monoFont}`;
+    ctx.textAlign = "right";
+    ctx.fillText("@razan.rmdhn_", width - 108, footerTextY, 210);
+    ctx.textAlign = "left";
 
     if (!isCancelled?.()) {
       try {
@@ -546,13 +550,13 @@ export default function StoryCardModal({
             <img
               src={imageUrl}
               alt={lang === "id" ? "Pratinjau kartu ringkasan raket" : "Racket summary card preview"}
-              className="w-full max-w-[240px] sm:max-w-[260px] h-auto my-auto shrink-0 rounded-xl shadow-lg"
+              className="w-full max-w-[240px] sm:max-w-[260px] h-auto my-auto shrink-0 rounded-xl border border-rule"
             />
           ) : (
             <div
               role="status"
               aria-live="polite"
-              className="w-full max-w-[240px] sm:max-w-[260px] aspect-[9/16] my-auto shrink-0 rounded-xl border border-rule bg-plate p-4 flex flex-col justify-between shadow-lg"
+              className="w-full max-w-[240px] sm:max-w-[260px] aspect-[9/16] my-auto shrink-0 rounded-xl border border-rule bg-plate p-4 flex flex-col justify-between"
             >
               <div className="space-y-3 animate-pulse motion-reduce:animate-none">
                 <div className="h-4 w-24 rounded-full bg-paper-2" />
